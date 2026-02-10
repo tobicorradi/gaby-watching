@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Ponete a Laburar!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="poster">
+        <div class="poster-inner">
+            <div class="image-container">
+                <img src="gaby.jpeg" alt="Ponete a laburar" class="main-image">
+            </div>
+            <div class="text-container">
+                <h1 class="title">
+                    <span class="line1" id="line1">PONETE</span>
+                    <span class="line2" id="line2">A LABURAR</span>
+                </h1>
+            </div>
+        </div>
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+    </div>
+
+    <script>
+        const frases = [
+            { linea1: "CERRÁ", linea2: "LINKEDIN" },
+            { linea1: "PONETE", linea2: "A LABURAR" },
+            { linea1: "DEJÁ DE", linea2: "BOLUDEAR" },
+            { linea1: "¿OTRA VEZ", linea2: "STALKEANDO?" },
+            { linea1: "EL CÓDIGO", linea2: "NO SE ESCRIBE SOLO" },
+            { linea1: "MENOS SCROLL", linea2: "MÁS CÓDIGO" },
+            { linea1: "¿Y EL", linea2: "TICKET?" },
+            { linea1: "ESE PR", linea2: "NO SE MERGEA SOLO" },
+            { linea1: "DALE QUE", linea2: "HAY DEADLINE" },
+            { linea1: "¿TE PAGAN", linea2: "POR SCROLLEAR?" },
+            { linea1: "LINKEDIN", linea2: "NO ES LABURO" },
+            { linea1: "EL JIRA", linea2: "TE ESPERA" },
+            { linea1: "MENOS RED", linea2: "MÁS PRODUCTIVIDAD" },
+            { linea1: "¿Y EL", linea2: "DEPLOY?" },
+            { linea1: "FOCUS", linea2: "CARAJO" },
+            { linea1: "CERRÁ ESA", linea2: "PESTAÑA" },
+            { linea1: "EL SPRINT", linea2: "NO ESPERA" },
+            { linea1: "¿BUSCANDO", linea2: "OTRO LABURO?" },
+            { linea1: "ACÁ SE", linea2: "LABURA" },
+            { linea1: "DEJÁ DE", linea2: "PROCRASTINAR" },
+            { linea1: "EL BUG", linea2: "NO SE ARREGLA SOLO" },
+            { linea1: "¿Y LOS", linea2: "TESTS?" },
+            { linea1: "CONCENTRATE", linea2: "UN TOQUE" },
+            { linea1: "YA VAN", linea2: "3 HORAS ASÍ" },
+            { linea1: "LA DAILY", linea2: "ES EN 5 MIN" },
+            { linea1: "¿CUÁNTOS LIKES", linea2: "NECESITÁS?" },
+            { linea1: "NO TE VAN", linea2: "A CONTRATAR AHÍ" },
+            { linea1: "EL SCRUM", linea2: "TE MIRA MAL" },
+            { linea1: "OTRO POST", linea2: "DE RECLUTADOR?" },
+            { linea1: "ESO NO ES", linea2: "NETWORKING" },
+            { linea1: "VOLVÉ AL", linea2: "VS CODE" },
+            { linea1: "EL REPO", linea2: "TE EXTRAÑA" },
+            { linea1: "MENOS INFLUENCER", linea2: "MÁS DEVELOPER" },
+            { linea1: "LA CONSOLA", linea2: "TIENE ERRORES" },
+            { linea1: "GIT PUSH", linea2: "YA MISMO" },
+            { linea1: "EL CLIENTE", linea2: "ESTÁ ESPERANDO" },
+            { linea1: "¿OTRO CAFÉ", linea2: "Y LINKEDIN?" },
+            { linea1: "MOVÉ LOS", linea2: "DEDITOS" },
+            { linea1: "EL BACKLOG", linea2: "NO SE VACÍA SOLO" },
+            { linea1: "¿Y LA", linea2: "DOCUMENTACIÓN?" },
+            { linea1: "DALE", linea2: "MOSTRO" },
+            { linea1: "A VER ESA", linea2: "PRODUCTIVIDAD" },
+            { linea1: "EL COMMIT", linea2: "NO SE HACE SOLO" },
+            { linea1: "SALÍ DE", linea2: "AHÍ MARAVILLA" },
+            { linea1: "MODO", linea2: "FOCUS ON" },
+            { linea1: "LA FEATURE", linea2: "SE DEMORA" },
+            { linea1: "¿OTRA VEZ", linea2: "EN LA NUBE?" },
+            { linea1: "ATERRIZÁ", linea2: "Y LABURÁ" },
+            { linea1: "¿VISTE LA", linea2: "HORA?" },
+            { linea1: "EL TIEMPO", linea2: "VUELA EH" },
+            { linea1: "DEJÁ EL", linea2: "CELU TAMBIÉN" },
+            { linea1: "PANTALLA", linea2: "EQUIVOCADA" },
+            { linea1: "ESE SCROLL", linea2: "NO SUMA" },
+            { linea1: "ACÁ SE VIENE", linea2: "A PROGRAMAR" },
+            { linea1: "¿TE AYUDO", linea2: "A CERRAR?" },
+            { linea1: "APAGÁ", linea2: "EL WIFI" },
+            { linea1: "EL REFACTOR", linea2: "TE LLAMA" },
+            { linea1: "¿CUÁNTOS CV", linea2: "VAS A MIRAR?" },
+            { linea1: "MENOS POSTS", linea2: "MÁS COMMITS" },
+            { linea1: "PRODUCTIVIDAD", linea2: "EN NEGATIVO" },
+            { linea1: "¿TE CUENTO", linea2: "QUÉ HORA ES?" },
+            { linea1: "LA PR", linea2: "TIENE CONFLICTOS" },
+            { linea1: "REVISÁ EL", linea2: "CODE REVIEW" },
+            { linea1: "EL PIPELINE", linea2: "ESTÁ ROJO" },
+            { linea1: "DEJÁ DE", linea2: "CHAMUYAR" },
+            { linea1: "EL STANDUP", linea2: "YA FUE" },
+            { linea1: "¿QUÉ VAS A", linea2: "DECIR MAÑANA?" },
+            { linea1: "CODEA", linea2: "O RAJÁ" },
+            { linea1: "EL MANAGER", linea2: "TE VE" },
+            { linea1: "IMAGINATE", linea2: "SI TE VEN" },
+            { linea1: "ESO NO VA", linea2: "AL CURRÍCULUM" },
+            { linea1: "DEJÁ DE", linea2: "BARDEAR" },
+            { linea1: "EL TICKET", linea2: "ESTÁ IN PROGRESS" },
+            { linea1: "HACE", linea2: "2 SEMANAS" },
+            { linea1: "¿TODO BIEN", linea2: "EN CASA?" },
+            { linea1: "LA RETRO", linea2: "VA A ESTAR PICANTE" },
+            { linea1: "EL DEPLOY", linea2: "ERA PARA AYER" },
+            { linea1: "CTRL+W", linea2: "YA MISMO" },
+            { linea1: "ACTIVÁ", linea2: "LAS NEURONAS" },
+            { linea1: "LA FEATURE", linea2: "NO ESTÁ QA'D" },
+            { linea1: "¿Y EL", linea2: "UNIT TEST?" },
+            { linea1: "LABURÁ", linea2: "VAGO" },
+            { linea1: "ESO NO ES", linea2: "PAIR PROGRAMMING" },
+            { linea1: "EL TECH LEAD", linea2: "PREGUNTA POR VOS" },
+            { linea1: "ABRÍ EL", linea2: "EDITOR" },
+            { linea1: "CERRÁ", linea2: "EL BROWSER" },
+            { linea1: "MENOS MEMES", linea2: "MÁS SCHEMAS" },
+            { linea1: "¿Y LA", linea2: "API?" },
+            { linea1: "EL ENDPOINT", linea2: "TIRA 500" },
+            { linea1: "¿CUÁNTO MÁS", linea2: "VAS A TARDAR?" },
+            { linea1: "DALE QUE", linea2: "ES VIERNES" },
+            { linea1: "¿QUERÉS QUE", linea2: "TE AYUDE?" },
+            { linea1: "SPOILER:", linea2: "NO HAY AUMENTO" },
+            { linea1: "A LABURAR", linea2: "SE HA DICHO" },
+            { linea1: "LA PLANILLA", linea2: "NO SE LLENA SOLA" },
+            { linea1: "POMODORO", linea2: "¿QUÉ ES ESO?" },
+            { linea1: "EL TRELLO", linea2: "LLORA" },
+            { linea1: "NOTION", linea2: "TE EXTRAÑA" },
+            { linea1: "SLACK", linea2: "TIENE 99+ MENSAJES" },
+            { linea1: "EL ZOOM", linea2: "EMPEZÓ HACE 10 MIN" }
+        ];
+
+        function mostrarFraseAleatoria() {
+            const indice = Math.floor(Math.random() * frases.length);
+            const frase = frases[indice];
+            document.getElementById('line1').textContent = frase.linea1;
+            document.getElementById('line2').textContent = frase.linea2;
+        }
+
+        mostrarFraseAleatoria();
+    </script>
+</body>
+</html>

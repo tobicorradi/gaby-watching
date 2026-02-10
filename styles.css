@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px
+        ),
+        linear-gradient(135deg, #2c1810 0%, #1a0f0a 100%);
+    padding: 20px;
+    font-family: 'Anton', sans-serif;
+}
+
+.poster {
+    position: relative;
+    background: linear-gradient(180deg, #f5e6d3 0%, #e8d4b8 50%, #dcc5a0 100%);
+    padding: 30px;
+    width: 90vw;
+    max-width: 700px;
+    box-shadow: 
+        0 0 0 8px #8b4513,
+        0 0 0 12px #5c2d0e,
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 0 100px rgba(139, 69, 19, 0.1);
+    transform: rotate(-1deg);
+    animation: posterFloat 4s ease-in-out infinite;
+    overflow: hidden;
+}
+
+.poster::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+@keyframes posterFloat {
+    0%, 100% {
+        transform: rotate(-1deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-0.5deg) translateY(-5px);
+    }
+}
+
+.poster-inner {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.main-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    filter: 
+        contrast(1.1) 
+        saturate(0.9)
+        sepia(0.15);
+    border-radius: 4px;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.text-container {
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    line-height: 0.9;
+    width: 100%;
+}
+
+.line1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 8vw, 4rem);
+    color: #1a1a2e;
+    text-shadow: 
+        3px 3px 0 #c9a227,
+        -1px -1px 0 rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.3em;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.line2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 10vw, 5.5rem);
+    color: #b91c1c;
+    text-shadow: 
+        4px 4px 0 #7f1d1d,
+        6px 6px 0 rgba(0, 0, 0, 0.2),
+        -2px -2px 0 #fbbf24;
+    letter-spacing: 0.05em;
+    animation: textPulse 2s ease-in-out infinite;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+@keyframes textPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+/* Esquinas decorativas estilo poster vintage */
+.corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 4px solid #8b4513;
+    z-index: 2;
+}
+
+.corner-tl {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner-tr {
+    top: 10px;
+    right: 10px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner-bl {
+    bottom: 10px;
+    left: 10px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner-br {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Efecto de papel envejecido */
+.poster::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at 20% 20%, transparent 60%, rgba(139, 69, 19, 0.15) 100%),
+        radial-gradient(ellipse at 80% 80%, transparent 60%, rgba(139, 69, 19, 0.15) 100%),
+        radial-gradient(ellipse at 80% 20%, transparent 70%, rgba(139, 69, 19, 0.1) 100%),
+        radial-gradient(ellipse at 20% 80%, transparent 70%, rgba(139, 69, 19, 0.1) 100%);
+    pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .poster {
+        padding: 15px;
+        width: 95vw;
+    }
+    
+    .line1 {
+        letter-spacing: 0.15em;
+        font-size: clamp(1.2rem, 6vw, 2.5rem);
+    }
+    
+    .line2 {
+        letter-spacing: 0.02em;
+        font-size: clamp(1.5rem, 8vw, 3.5rem);
+    }
+    
+    .corner {
+        width: 20px;
+        height: 20px;
+        border-width: 3px;
+    }
+    
+    .corner-tl, .corner-tr {
+        top: 6px;
+    }
+    
+    .corner-bl, .corner-br {
+        bottom: 6px;
+    }
+    
+    .corner-tl, .corner-bl {
+        left: 6px;
+    }
+    
+    .corner-tr, .corner-br {
+        right: 6px;
+    }
+}
+
+@media (min-width: 768px) {
+    .poster {
+        width: 80vw;
+    }
+    
+    .line1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+    
+    .line2 {
+        font-size: clamp(3.5rem, 8vw, 6rem);
+    }
+}
+
+/* Estrellas decorativas */
+.poster-inner::before,
+.poster-inner::after {
+    content: '★';
+    position: absolute;
+    font-size: clamp(1rem, 3vw, 2rem);
+    color: #c9a227;
+    text-shadow: 1px 1px 0 #8b6914;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.poster-inner::before {
+    left: 5px;
+}
+
+.poster-inner::after {
+    right: 5px;
+}
